@@ -31,7 +31,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             zen_register_admin_page('jnsNews', 'BOX_JNS_NEWS', 'FILENAME_JNS_NEWS', '', 'tools', 'Y', 29);
         }
         // sidebox layout entry (off by default; enable in Layout Boxes Controller)
-        $chk = $db->Execute("SELECT layout_box_id FROM " . DB_PREFIX . "layout_boxes WHERE layout_box_name='zenx_news_sidebox.php' LIMIT 1");
+        $chk = $db->Execute("SELECT layout_id FROM " . DB_PREFIX . "layout_boxes WHERE layout_box_name='zenx_news_sidebox.php' LIMIT 1");
         if ($chk->EOF) {
             $tpl = $db->Execute("SELECT layout_template FROM " . DB_PREFIX . "layout_boxes LIMIT 1");
             $template = $tpl->EOF ? 'template_default' : $tpl->fields['layout_template'];
