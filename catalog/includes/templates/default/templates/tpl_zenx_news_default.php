@@ -9,6 +9,6 @@
 <?php } else { ?>
 <div class="centerColumn zenx-news-page">
  <h1><?php echo htmlspecialchars($zenxNewsSettings['heading'] ?: 'Latest News',ENT_QUOTES,'UTF-8'); ?></h1>
- <?php if(empty($zenxNewsArticles)){ ?><p>No news articles yet.</p><?php } else { echo JnsNewsManager::renderCards($zenxNewsArticles, ''); } ?>
+ <?php if(empty($zenxNewsArticles)){ ?><p>No news articles yet.</p><?php } else { echo ZenxNewsManager::renderCards($zenxNewsArticles, ''); } ?>
 </div>
 <?php } ?>

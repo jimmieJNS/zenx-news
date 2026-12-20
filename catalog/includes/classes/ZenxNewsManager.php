@@ -1,5 +1,5 @@
 <?php
-class JnsNewsManager
+class ZenxNewsManager
 {
     public static function settings(): array
     {
@@ -52,3 +52,6 @@ class JnsNewsManager
         return $h . '</div></section>';
     }
 }
+
+// Legacy class alias for cross-plugin/template references (dual-read).
+if (!class_exists('JnsNewsManager', false)) class_alias('ZenxNewsManager', 'JnsNewsManager');

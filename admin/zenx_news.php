@@ -4,7 +4,7 @@ function zn_e($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
 function zn_settings($db){$o=['enabled'=>'1','heading'=>'Latest News','homepage_count'=>'3','sidebox_count'=>'5','show_homepage'=>'1'];$r=$db->Execute("SELECT * FROM ".TABLE_ZENX_NEWS_SETTINGS);while(!$r->EOF){$o[$r->fields['setting_key']]=$r->fields['setting_value'];$r->MoveNext();}return $o;}
 $action=$_GET['action']??''; $id=(int)($_GET['id']??$_POST['id']??0);
 if($_SERVER['REQUEST_METHOD']==='POST'){
-  if(empty($_POST['securityToken'])||$_POST['securityToken']!==$_SESSION['securityToken']){$messageStack->add_session('Security token mismatch','error');zen_redirect(zen_href_link(FILENAME_JNS_NEWS));}
+  if(empty($_POST['securityToken'])||$_POST['securityToken']!==$_SESSION['securityToken']){$messageStack->add_session('Security token mismatch','error');zen_redirect(zen_href_link(FILENAME_ZENX_NEWS));}
   if($action==='settings'){
     foreach(['enabled','show_homepage'] as $k){$v=isset($_POST[$k])?'1':'0';$db->Execute("INSERT INTO ".TABLE_ZENX_NEWS_SETTINGS." VALUES ('$k','$v') ON DUPLICATE KEY UPDATE setting_value='$v'");}
     foreach(['heading','homepage_count','sidebox_count'] as $k){$v=zen_db_prepare_input($_POST[$k]??'');$db->Execute("INSERT INTO ".TABLE_ZENX_NEWS_SETTINGS." VALUES ('$k','".zen_db_input($v)."') ON DUPLICATE KEY UPDATE setting_value='".zen_db_input($v)."'");}
@@ -24,13 +24,16 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     $messageStack->add_session('Article saved','success');
   } elseif($action==='delete'&&$id>0){$db->Execute("DELETE FROM ".TABLE_ZENX_NEWS_ARTICLES." WHERE article_id=$id");$messageStack->add_session('Article deleted','success');}
   elseif($action==='toggle'&&$id>0){$db->Execute("UPDATE ".TABLE_ZENX_NEWS_ARTICLES." SET status=1-status WHERE article_id=$id");}
-  zen_redirect(zen_href_link(FILENAME_JNS_NEWS));
+  zen_redirect(zen_href_link(FILENAME_ZENX_NEWS));
 }
 $settings=zn_settings($db);$edit=null;
 if($action==='edit'&&$id>0){$r=$db->Execute("SELECT * FROM ".TABLE_ZENX_NEWS_ARTICLES." WHERE article_id=$id");if(!$r->EOF)$edit=$r->fields;}
 $rows=[];$r=$db->Execute("SELECT * FROM ".TABLE_ZENX_NEWS_ARTICLES." ORDER BY sort_order ASC,start_date DESC,article_id DESC");while(!$r->EOF){$rows[]=$r->fields;$r->MoveNext();}
-require DIR_WS_INCLUDES.'header.php';
 ?>
+<!doctype html>
+<html <?php echo HTML_PARAMS; ?>>
+<head>
+<?php require DIR_WS_INCLUDES . 'admin_html_head.php'; ?>
 <style>
 .zenx-news-admin{padding:18px 22px 28px}.zenx-news-admin h1{color:var(--zenx-primary,#1b3a5c);font-weight:700}
 body.zenx-admin-skin.zenx-dark .zenx-news-admin h1{color:#fff}
@@ -43,12 +46,15 @@ body.zenx-admin-skin.zenx-dark .zenx-news-admin .card{background:#1e242e;border-
 body.zenx-admin-skin.zenx-dark .zenx-news-admin .form-control{background:#232b36;color:#dde3ea;border-color:#3a4452}
 .zenx-news-admin .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 </style>
+</head>
+<body>
+<?php require DIR_WS_INCLUDES . 'header.php'; ?>
 <div class="container-fluid zenx-news-admin">
 <h1>zenX News Manager</h1>
 <p>Publish store news. Storefront page: <a href="<?php echo zen_catalog_href_link('zenx_news'); ?>" target="_blank">index.php?main_page=zenx_news</a>. Homepage block and sidebox show only enabled, in-date articles.</p>
 
 <div class="card"><h3>Settings</h3>
-<?php echo zen_draw_form('zn_settings',FILENAME_JNS_NEWS,'action=settings','post'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); ?>
+<?php echo zen_draw_form('zn_settings',FILENAME_ZENX_NEWS,'action=settings','post'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); ?>
 <div class="grid">
 <label><input type="checkbox" name="enabled" value="1" <?php echo $settings['enabled']==='1'?'checked':''; ?>> Enabled</label>
 <label><input type="checkbox" name="show_homepage" value="1" <?php echo $settings['show_homepage']==='1'?'checked':''; ?>> Show on homepage</label>
@@ -58,7 +64,7 @@ body.zenx-admin-skin.zenx-dark .zenx-news-admin .form-control{background:#232b36
 </div><p><button class="btn btn-primary" type="submit">Save settings</button></p></form></div>
 
 <div class="card"><h3><?php echo $edit?'Edit article':'New article'; ?></h3>
-<?php echo zen_draw_form('zn_save',FILENAME_JNS_NEWS,'action=save','post','enctype="multipart/form-data"'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); if($edit)echo zen_draw_hidden_field('id',$edit['article_id']); echo zen_draw_hidden_field('image_existing',$edit['image']??''); ?>
+<?php echo zen_draw_form('zn_save',FILENAME_ZENX_NEWS,'action=save','post','enctype="multipart/form-data"'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); if($edit)echo zen_draw_hidden_field('id',$edit['article_id']); echo zen_draw_hidden_field('image_existing',$edit['image']??''); ?>
 <label>Title</label><input class="form-control" name="title" required value="<?php echo zn_e($edit['title']??''); ?>">
 <label>Excerpt</label><textarea class="form-control" name="excerpt" rows="2"><?php echo zn_e($edit['excerpt']??''); ?></textarea>
 <label>Content (HTML allowed)</label><textarea class="form-control" name="content" rows="8"><?php echo zn_e($edit['content']??''); ?></textarea>
@@ -69,7 +75,7 @@ body.zenx-admin-skin.zenx-dark .zenx-news-admin .form-control{background:#232b36
 <div><label>Sort order</label><input class="form-control" type="number" name="sort_order" value="<?php echo zn_e($edit['sort_order']??0); ?>"></div>
 <label><input type="checkbox" name="status" value="1" <?php echo (!$edit||$edit['status']==1)?'checked':''; ?>> Enabled</label>
 </div>
-<p><button class="btn btn-primary" type="submit">Save article</button> <?php if($edit){ ?><a class="btn btn-default" href="<?php echo zen_href_link(FILENAME_JNS_NEWS); ?>">Cancel</a><?php } ?></p>
+<p><button class="btn btn-primary" type="submit">Save article</button> <?php if($edit){ ?><a class="btn btn-default" href="<?php echo zen_href_link(FILENAME_ZENX_NEWS); ?>">Cancel</a><?php } ?></p>
 </form></div>
 
 <div class="card"><h3>Articles (<?php echo count($rows); ?>)</h3>
@@ -80,11 +86,14 @@ body.zenx-admin-skin.zenx-dark .zenx-news-admin .form-control{background:#232b36
 <td class="thumb"><?php if($a['image'])echo zen_image(DIR_WS_CATALOG_IMAGES.$a['image'],'',84,48); ?></td>
 <td><?php echo zn_e($a['start_date']); ?></td><td><?php echo zn_e($a['end_date']?:'—'); ?></td><td><?php echo $a['status']?'Enabled':'Disabled'; ?></td>
 <td class="actions">
-<a class="btn btn-default" href="<?php echo zen_href_link(FILENAME_JNS_NEWS,'action=edit&id='.(int)$a['article_id']); ?>">Edit</a>
+<a class="btn btn-default" href="<?php echo zen_href_link(FILENAME_ZENX_NEWS,'action=edit&id='.(int)$a['article_id']); ?>">Edit</a>
 <a class="btn btn-default" href="<?php echo zen_catalog_href_link('zenx_news','id='.(int)$a['article_id']); ?>" target="_blank">View</a>
-<?php echo zen_draw_form('zn_toggle',FILENAME_JNS_NEWS,'action=toggle&id='.(int)$a['article_id'],'post','style="display:inline"'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); ?><button class="btn btn-default" type="submit"><?php echo $a['status']?'Disable':'Enable'; ?></button></form>
-<?php echo zen_draw_form('zn_delete',FILENAME_JNS_NEWS,'action=delete&id='.(int)$a['article_id'],'post','style="display:inline" onsubmit="return confirm(\'Delete this article?\')"'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); ?><button class="btn btn-danger" type="submit">Delete</button></form>
+<?php echo zen_draw_form('zn_toggle',FILENAME_ZENX_NEWS,'action=toggle&id='.(int)$a['article_id'],'post','style="display:inline"'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); ?><button class="btn btn-default" type="submit"><?php echo $a['status']?'Disable':'Enable'; ?></button></form>
+<?php echo zen_draw_form('zn_delete',FILENAME_ZENX_NEWS,'action=delete&id='.(int)$a['article_id'],'post','style="display:inline" onsubmit="return confirm(\'Delete this article?\')"'); echo zen_draw_hidden_field('securityToken',$_SESSION['securityToken']); ?><button class="btn btn-danger" type="submit">Delete</button></form>
 </td></tr>
 <?php } ?></tbody></table><?php } ?></div>
 </div>
-<?php require DIR_WS_INCLUDES.'footer.php'; ?>
+<?php require DIR_WS_INCLUDES . 'footer.php'; ?>
+<?php require DIR_WS_INCLUDES . 'application_bottom.php'; ?>
+</body>
+</html>
