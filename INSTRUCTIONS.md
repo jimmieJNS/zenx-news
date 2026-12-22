@@ -8,3 +8,7 @@ Test on a test store first.
 
 
 License: GPL-2.0-or-later. See LICENSE.
+
+## v1.0.3 (2026-12-21)
+
+admin layout cleanup — How It Works help, article status badges, sticky save bars and unsaved-changes warning. Layout only — no settings, data or behavior changes.
