@@ -14,3 +14,8 @@ License: GPL-2.0-or-later. See LICENSE.
 ## v1.0.4 (2026-12-21)
 
 admin layout cleanup — How It Works help, article status badges, sticky save bars and unsaved-changes warning. Layout only — no settings, data or behavior changes.
+
+
+## v1.0.5 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.

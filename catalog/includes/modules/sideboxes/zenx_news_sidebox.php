@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 require_once dirname(__DIR__,2) . '/classes/ZenxNewsManager.php';
 $zenxNewsSettings = ZenxNewsManager::settings();
 if (($zenxNewsSettings['enabled'] ?? '1') === '1') {

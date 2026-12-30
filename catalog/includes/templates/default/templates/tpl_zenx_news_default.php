@@ -1,4 +1,6 @@
-<?php if (!empty($zenxNewsArticle)) { $a=$zenxNewsArticle; ?>
+<?php 
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
+if (!empty($zenxNewsArticle)) { $a=$zenxNewsArticle; ?>
 <div class="centerColumn zenx-news-page">
  <h1><?php echo htmlspecialchars($a['title'],ENT_QUOTES,'UTF-8'); ?></h1>
  <?php if(!empty($a['start_date'])){ ?><div class="zenx-news-date"><?php echo htmlspecialchars(date('F j, Y',strtotime($a['start_date'])),ENT_QUOTES,'UTF-8'); ?></div><?php } ?>

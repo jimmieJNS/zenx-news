@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && !is_file('includes/application_top.php')) { die('Illegal Access'); }
 require 'includes/application_top.php';
 function zn_e($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
 function zn_settings($db){$o=['enabled'=>'1','heading'=>'Latest News','homepage_count'=>'3','sidebox_count'=>'5','show_homepage'=>'1'];$r=$db->Execute("SELECT * FROM ".TABLE_ZENX_NEWS_SETTINGS);while(!$r->EOF){$o[$r->fields['setting_key']]=$r->fields['setting_value'];$r->MoveNext();}return $o;}

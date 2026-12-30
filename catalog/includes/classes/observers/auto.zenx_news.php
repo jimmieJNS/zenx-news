@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 class zcObserverZenxNews extends base
 {
     public function __construct() { $this->attach($this, ['NOTIFY_FOOTER_END']); }

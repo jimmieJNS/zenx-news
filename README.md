@@ -13,7 +13,7 @@ Encapsulated Zen Cart plugin to publish store news articles. Replaces template n
 - Own tables with DB_PREFIX support, no core edits, no other plugin required
 
 ## Install
-1. Copy `ZenxNews` into `zc_plugins/` so you have `zc_plugins/ZenxNews/v1.0.4/`.
+1. Copy `ZenxNews` into `zc_plugins/` so you have `zc_plugins/ZenxNews/v1.0.5/`.
 2. Admin > Modules > Plugin Manager > zenX News Manager > Install.
 3. Admin > Tools > zenX News to add articles.
 4. Optional: Tools > Layout Boxes Controller > enable `zenx_news_sidebox.php`.
@@ -33,3 +33,8 @@ GPL-2.0-or-later. See LICENSE.
 ## v1.0.4 (2026-12-21)
 
 admin layout cleanup — How It Works help, article status badges, sticky save bars and unsaved-changes warning. Layout only — no settings, data or behavior changes.
+
+
+## v1.0.5 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.
