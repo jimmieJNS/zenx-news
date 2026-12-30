@@ -98,7 +98,7 @@ class ScriptedInstaller extends ScriptedInstallBase
         }
         parent::executeInstall();
     }
-    protected function executeUpgrade($oldVersion) { $this->executeInstall(); parent::executeUpgrade($oldVersion); }
+    protected function executeUpgrade($oldVersion = null) { $this->executeInstall(); parent::executeUpgrade($oldVersion); }
     protected function executeUninstall()
     {
         global $db;

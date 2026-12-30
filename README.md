@@ -1,5 +1,7 @@
 # zenX News Manager
 
+**Compatibility:** Zen Cart 2.0.0–2.2.3 (v1.0.4, 2026-12-23). Zen Cart 2.0.0-2.2.3 compatibility: executeUpgrade signature compatible with 2.0.0/2.0.1 installer base.
+
 Encapsulated Zen Cart plugin to publish store news articles. Replaces template news-box modules with a clean generic manager.
 
 ## Features
@@ -11,7 +13,7 @@ Encapsulated Zen Cart plugin to publish store news articles. Replaces template n
 - Own tables with DB_PREFIX support, no core edits, no other plugin required
 
 ## Install
-1. Copy `ZenxNews` into `zc_plugins/` so you have `zc_plugins/ZenxNews/v1.0.3/`.
+1. Copy `ZenxNews` into `zc_plugins/` so you have `zc_plugins/ZenxNews/v1.0.4/`.
 2. Admin > Modules > Plugin Manager > zenX News Manager > Install.
 3. Admin > Tools > zenX News to add articles.
 4. Optional: Tools > Layout Boxes Controller > enable `zenx_news_sidebox.php`.
@@ -28,6 +30,6 @@ Add your DB_PREFIX to table names if your store uses one.
 ## License
 GPL-2.0-or-later. See LICENSE.
 
-## v1.0.3 (2026-12-21)
+## v1.0.4 (2026-12-21)
 
 admin layout cleanup — How It Works help, article status badges, sticky save bars and unsaved-changes warning. Layout only — no settings, data or behavior changes.
